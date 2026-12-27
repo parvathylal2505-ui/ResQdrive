@@ -1,0 +1,48 @@
+{% extends 'evHome.html' %} {% block content %}
+
+<section id="feedbacks" class="contact section py-5">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Customer Feedbacks</h2>
+    <p class="text-muted">View all customer feedbacks related to your bookings.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up">
+    {% if bok %}
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-hover table-bordered align-middle text-center mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Feedback</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in bok %}
+          <tr>
+            <td>{{ i.date }}</td>
+            <td>{{ i.booking.user.name }}</td>
+            <td>{{ i.booking.user.phone }}</td>
+            <td>{{ i.booking.user.address }}</td>
+            <td>
+              <div class="p-2 bg-light rounded shadow-sm" style="min-width:150px;">
+                {{ i.feedback }}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center mt-4">
+      No feedbacks available.
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
